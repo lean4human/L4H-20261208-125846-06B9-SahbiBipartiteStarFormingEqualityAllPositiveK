@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-125846-06B9-SahbiBipartiteStarFormingEqualityAllPositiveK",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite simple bipartite graph $G$ and every integer $k\\ge 1$, the $k$-independence number and the upper $k$-star-forming number are equal, $\\beta_k(G)=\\mathrm{SF}_k(G)$.",
+          "title": "Sahbi’s Conjecture 4.1 on Bipartite Equality for All Positive k",
+          "value": "The conjecture asks whether bipartiteness extends the classical equality between independence and upper domination to higher degree thresholds. The strict gap at k = 2 separates the two maxima at the first threshold beyond ordinary independence."
+        },
+        "zh": {
+          "statement": "对于每个有限二部简单图 $G$ 和每个整数 $k\\ge 1$，其 $k$-独立数等于上 $k$-星形成数，即 $\\beta_k(G)=\\mathrm{SF}_k(G)$。",
+          "title": "Sahbi 猜想 4.1：二部图对所有正整数 k 的星形成等式",
+          "value": "该猜想考察二部性是否能把经典的独立数与上支配数等式推广至更高的度阈值。k = 2 的严格差距表明，超出普通独立性的第一个阈值就会使两个最大值分离。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rafik Sahbi"
+        ],
+        "locator": "§4, Conjecture 4.1 (Bipartite equality), printed p. 4 (PDF page 4).",
+        "path": "README.md",
+        "prior_credit": "Sahbi posed Conjecture 4.1 in v2. Its k = 1 instance is the classical bipartite upper-domination identity credited to Cockayne, Favaron, Payan and Thomason in Theorem 2.4. The TrureTuring contributors check a ten-vertex bipartite counterexample at k = 2 and derive the all-k refutation in StarFormingBipartiteEqualityRefutation.result at 6a8f937d37846efcc7c664305f7b5038f5239c57. Sahbi 在 v2 提出猜想 4.1。k = 1 的情形是定理 2.4 所引 Cockayne、Favaron、Payan 和 Thomason 的二部图上支配数等式。TrureTuring 贡献者核验了 k = 2 的十顶点二部图反例，并在固定提交的 StarFormingBipartiteEqualityRefutation.result 导出对全称命题的否证。",
+        "revision": "cffe4ad1d771949962f6faf1f6261f83fda7d38f",
+        "sha256": "39f6e991b4cb2a0f704e99be7c6fb621c2bc67e72940d74dd93e31b3ea36e6ed"
+      },
+      "state": "preparing",
+      "target_digest": "f88798f426985b4b91996c1187914f890c151b0debad9fa97ecd5ee4a9e211d6"
+    }
+  }
 }
