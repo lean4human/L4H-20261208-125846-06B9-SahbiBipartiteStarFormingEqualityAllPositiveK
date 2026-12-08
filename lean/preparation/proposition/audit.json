@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k = 1 the predicate is ordinary independence. When Δ(G) < k the full vertex set qualifies.",
+      "clause": "k-independence",
+      "conclusion": "The supremum of cardinalities over the filtered powerset is β_k.",
+      "definitions": "I.filter (G.Adj v) counts exactly the neighbors of v in the graph induced by I.",
+      "dependencies": "The target uses Mathlib SimpleGraph vertex coloring, finite powersets and Finset.sup. The pinned TrureTuring module supplies the separately checked disproof.",
+      "hypotheses": "G is finite and simple. The target takes k ≥ 1 and allows any decidable adjacency instance.",
+      "nonvacuity": "The empty set qualifies for every graph, including Fin 0.",
+      "quantifiers": "Every v in I obeys the degree bound, with maximization over all finite vertex subsets I.",
+      "scope_and_credit": "Sahbi v2 §1, p. 1, which traces k-independence to Fink and Jacobson.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 this is upper domination. When Δ(G) < k the whole vertex set is the only forming set.",
+      "clause": "upper-star-formation",
+      "conclusion": "The supremum over inclusion-minimal forming sets computes SF_k.",
+      "definitions": "The star lies inside S ∪ {v}, contains v and has all center-to-leaf edges. The center differs from the leaves, and additional leaf edges are allowed.",
+      "dependencies": "The target uses Mathlib SimpleGraph vertex coloring, finite powersets and Finset.sup. The pinned TrureTuring module supplies the separately checked disproof.",
+      "hypotheses": "The host is the induced graph on S ∪ {v}. A star witness can use v as center or leaf.",
+      "nonvacuity": "The whole vertex set is forming, so a minimal forming subset exists by finiteness.",
+      "quantifiers": "For every outside v there is a center c and a finset of k distinct leaves. Minimality tests all proper subsets.",
+      "scope_and_credit": "Sahbi v2 Definition 2.1 and Lemma 2.2, p. 2, with the concept credited to Chellali and Favaron.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both k = 1 and k = 2 are included. The empty graph and graphs with isolated vertices are included.",
+      "clause": "bipartite-equality",
+      "conclusion": "The target is the original affirmative equality β_k(G) = SF_k(G).",
+      "definitions": "Colorable 2 expresses bipartiteness. The two operands use the definitions in the preceding clauses.",
+      "dependencies": "The target uses Mathlib SimpleGraph vertex coloring, finite powersets and Finset.sup. The pinned TrureTuring module supplies the separately checked disproof.",
+      "hypotheses": "The graph is finite, simple and bipartite. The threshold is a positive integer.",
+      "nonvacuity": "The pinned disproof applies at k = 2 to a concrete two-colorable graph.",
+      "quantifiers": "For every order n, every simple graph on Fin n, every adjacency decision instance and each k ≥ 1.",
+      "scope_and_credit": "Rafik Sahbi, Conjecture 4.1, p. 4, with the restatement in Problem 9.2, p. 11. TrureTuring's later disproof is pinned at 6a8f937d37846efcc7c664305f7b5038f5239c57.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "902c29aada66a04352ee8854a28103dd969e6cd918b0ff77020460738d3aed0f",
+  "repository": "lean4human/L4H-20261208-125846-06B9-SahbiBipartiteStarFormingEqualityAllPositiveK",
+  "reviewer_operation": "site-review-y4Arw2Hse5JRLAzbdZEVO6kgc2ADe5Es7x5U86cXlKA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v2 PDF, §1 p. 1, Definition 2.1 and Lemma 2.2 p. 2, and Conjecture 4.1 p. 4 supply the complete definitions, hypotheses and affirmative claim. The frozen manuscript, both translations and actual Target.lean agree. Sahbi receives proposer credit, and the later Lean disproof is attributed to TrureTuring. The v5 withdrawal notice is dated 27 October 2026.",
+  "source_digest": "39f6e991b4cb2a0f704e99be7c6fb621c2bc67e72940d74dd93e31b3ea36e6ed",
+  "target_id": "proposition"
+}

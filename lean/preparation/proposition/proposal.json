@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A vertex set $I$ is $k$-independent if each vertex of the induced subgraph $G[I]$ has degree less than $k$. The maximum cardinality of such a set is $\\beta_k(G)$.",
+      "id": "k-independence",
+      "lean_fragment": "/-- Every vertex in I has degree less than k in the induced graph G[I]. -/\ndef SahbiBipartiteEquality.IsKIndependent {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V)\n    [DecidableRel G.Adj] (k : ℕ) (I : Finset V) : Prop :=\n  ∀ v ∈ I, (I.filter (G.Adj v)).card < k\n\ninstance SahbiBipartiteEquality.decIsKIndependent {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V)\n    [DecidableRel G.Adj] (k : ℕ) (I : Finset V) :\n    Decidable (SahbiBipartiteEquality.IsKIndependent G k I) :=\n  inferInstanceAs (Decidable (∀ v ∈ I, (I.filter (G.Adj v)).card < k))\n\n/-- Maximum cardinality of a k-independent vertex set. -/\ndef SahbiBipartiteEquality.beta {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V)\n    [DecidableRel G.Adj] (k : ℕ) : ℕ :=\n  (Finset.univ.powerset.filter (SahbiBipartiteEquality.IsKIndependent G k)).sup Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex set $S$ is $k$-star-forming if for each vertex $v\\in V(G)\\setminus S$, the induced subgraph $G[S\\cup\\{v\\}]$ contains a copy of $K_{1,k}$ that includes $v$. The copy may have extra edges among its leaves. A $k$-star-forming set is inclusion-minimal if every proper subset fails to be $k$-star-forming. The maximum cardinality among these inclusion-minimal sets is $\\mathrm{SF}_k(G)$.",
+      "id": "upper-star-formation",
+      "lean_fragment": "/-- Each outside vertex v lies in a star with centre c and k distinct leaves\nin G[S ∪ {v}]. Additional edges between the leaves are allowed. -/\ndef SahbiBipartiteEquality.IsStarForming {V : Type*} [DecidableEq V]\n    (G : SimpleGraph V)\n    (k : ℕ) (S : Finset V) : Prop :=\n  ∀ v, v ∉ S → ∃ (c : V) (L : Finset V), L.card = k ∧ c ∉ L ∧\n    insert c L ⊆ insert v S ∧ (∀ ℓ ∈ L, G.Adj c ℓ) ∧ v ∈ insert c L\n\n/-- No proper subset is k-star-forming. -/\ndef SahbiBipartiteEquality.IsMinimalStarForming {V : Type*} [DecidableEq V]\n    (G : SimpleGraph V)\n    (k : ℕ) (S : Finset V) : Prop :=\n  SahbiBipartiteEquality.IsStarForming G k S ∧\n    ∀ T : Finset V, T ⊂ S → ¬ SahbiBipartiteEquality.IsStarForming G k T\n\n/-- Maximum cardinality of an inclusion-minimal k-star-forming vertex set. -/\nnoncomputable def SahbiBipartiteEquality.SF {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V)\n    (k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.powerset.filter (SahbiBipartiteEquality.IsMinimalStarForming G k)).sup\n    Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite simple bipartite graph $G$ and every integer $k\\ge 1$, the $k$-independence number and the upper $k$-star-forming number are equal, $\\beta_k(G)=\\mathrm{SF}_k(G)$.",
+      "id": "bipartite-equality",
+      "lean_fragment": "/-- Sahbi, arXiv:2610.03785v2, Conjecture 4.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (k : ℕ),\n    1 ≤ k → G.Colorable 2 → SahbiBipartiteEquality.beta G k = SahbiBipartiteEquality.SF G k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cffe4ad1d771949962f6faf1f6261f83fda7d38f",
+  "reading": {
+    "en": {
+      "contribution": "The target states equality of the two maxima for every finite simple bipartite graph and every positive integer k. A ten-vertex bipartite graph at k = 2 refutes the assertion.",
+      "credit": "Rafik Sahbi proposed Conjecture 4.1 in arXiv:2610.03785v2. The source credits Chellali and Favaron for the general inequality and Cockayne, Favaron, Payan and Thomason for the k = 1 identity. TrureTuring supplies the later formal disproof.",
+      "motivation": "At k = 1 independence and upper domination coincide on bipartite graphs. Conjecture 4.1 asks whether the equality persists at all positive thresholds.",
+      "statement": "For every finite simple bipartite graph $G$ and every integer $k\\ge 1$, the $k$-independence number and the upper $k$-star-forming number are equal, $\\beta_k(G)=\\mathrm{SF}_k(G)$.",
+      "title": "Sahbi’s Conjecture 4.1 on Bipartite Equality for All Positive k"
+    },
+    "zh": {
+      "contribution": "固定目标陈述所有有限二部简单图及所有正整数 k 下两个最大值的等式。十顶点二部图在 k = 2 时给出反例。",
+      "credit": "Rafik Sahbi 在 arXiv:2610.03785v2 提出猜想 4.1。原文引用 Chellali 和 Favaron 的一般不等式，以及 Cockayne、Favaron、Payan 和 Thomason 的 k = 1 二部图等式。TrureTuring 提供后续的形式化否证。",
+      "motivation": "当 k = 1 时，二部图上的独立数等于上支配数。猜想 4.1 问该等式能否推广到所有正整数阈值。",
+      "statement": "对于每个有限二部简单图 $G$ 和每个整数 $k\\ge 1$，其 $k$-独立数等于上 $k$-星形成数，即 $\\beta_k(G)=\\mathrm{SF}_k(G)$。",
+      "title": "Sahbi 猜想 4.1：二部图对所有正整数 k 的星形成等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-125846-06B9-SahbiBipartiteStarFormingEqualityAllPositiveK",
+  "review_scope": {
+    "boundary_cases": "At k = 1 the two invariants reduce to independence and upper domination. At order zero both are zero. When the maximum degree is less than k both are the order of the graph.",
+    "correspondence": {
+      "conclusion": "The two cardinality maxima are equal at the same graph and threshold.",
+      "correspondence": "Relabeling any finite vertex set onto Fin n preserves edges, induced degrees, star witnesses, inclusion and cardinalities. Both translations and the frozen Lean proposition have the same scope.",
+      "definitions": "Section 1 fixes finite simple graphs and defines β_k by induced degree < k. Definition 2.1 and Lemma 2.2 specify a star containing the outside vertex and the maximum cardinality over inclusion-minimal forming sets.",
+      "hypotheses": "The target ranges over all simple graphs on Fin n with Colorable 2 and all k : ℕ with 1 ≤ k. Every such graph admits classical decidable adjacency.",
+      "reviewer": "site-review-y4Arw2Hse5JRLAzbdZEVO6kgc2ADe5Es7x5U86cXlKA",
+      "scope": "Problem 9.2 restates Conjecture 4.1 and asks about a cardinality-preserving transformation. Conjecture 4.2 is the separately posed k = 2 specialization. Its counterexample refutes the all-k target.",
+      "source_statement": "Sahbi, arXiv:2610.03785v2, §4, Conjecture 4.1, printed and PDF page 4, asserts β_k(G) = SF_k(G) for every bipartite graph G and integer k ≥ 1."
+    },
+    "dependencies": "The target uses Mathlib SimpleGraph vertex coloring, finite powersets and Finset.sup. The pinned TrureTuring module supplies the separately checked disproof.",
+    "domains": "All finite graph orders and all graphs with a proper two-coloring, including empty graphs and isolated vertices. Positive integers correspond to the naturals satisfying 1 ≤ k.",
+    "nonvacuity": "The empty set is k-independent. The whole vertex set is star-forming and has an inclusion-minimal forming subset. Thus both finite maxima are attained. The admissible ten-vertex graph exhibits β_2 ≤ 5 < 6 ≤ SF_2.",
+    "preparer": "site-publication-cffe4ad1d771949962f6faf1f6261f83fda7d38f",
+    "reviewer": "site-review-y4Arw2Hse5JRLAzbdZEVO6kgc2ADe5Es7x5U86cXlKA",
+    "source_sha256": "39f6e991b4cb2a0f704e99be7c6fb621c2bc67e72940d74dd93e31b3ea36e6ed",
+    "target_digest": "f88798f426985b4b91996c1187914f890c151b0debad9fa97ecd5ee4a9e211d6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rafik Sahbi"
+    ],
+    "locator": "§4, Conjecture 4.1 (Bipartite equality), printed p. 4 (PDF page 4).",
+    "path": "README.md",
+    "prior_credit": "Sahbi posed Conjecture 4.1 in v2. Its k = 1 instance is the classical bipartite upper-domination identity credited to Cockayne, Favaron, Payan and Thomason in Theorem 2.4. The TrureTuring contributors check a ten-vertex bipartite counterexample at k = 2 and derive the all-k refutation in StarFormingBipartiteEqualityRefutation.result at 6a8f937d37846efcc7c664305f7b5038f5239c57. Sahbi 在 v2 提出猜想 4.1。k = 1 的情形是定理 2.4 所引 Cockayne、Favaron、Payan 和 Thomason 的二部图上支配数等式。TrureTuring 贡献者核验了 k = 2 的十顶点二部图反例，并在固定提交的 StarFormingBipartiteEqualityRefutation.result 导出对全称命题的否证。",
+    "revision": "cffe4ad1d771949962f6faf1f6261f83fda7d38f",
+    "sha256": "39f6e991b4cb2a0f704e99be7c6fb621c2bc67e72940d74dd93e31b3ea36e6ed"
+  },
+  "source_digest": "39f6e991b4cb2a0f704e99be7c6fb621c2bc67e72940d74dd93e31b3ea36e6ed",
+  "sources": {
+    "README.md": {
+      "sha256": "39f6e991b4cb2a0f704e99be7c6fb621c2bc67e72940d74dd93e31b3ea36e6ed"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.Data.Finset.Max\n\n/- The definitions follow TrureTuring's StarForming.Foundations.Invariants\n   at 6a8f937d37846efcc7c664305f7b5038f5239c57. -/\n\n/-- Every vertex in I has degree less than k in the induced graph G[I]. -/\ndef SahbiBipartiteEquality.IsKIndependent {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V)\n    [DecidableRel G.Adj] (k : ℕ) (I : Finset V) : Prop :=\n  ∀ v ∈ I, (I.filter (G.Adj v)).card < k\n\ninstance SahbiBipartiteEquality.decIsKIndependent {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V)\n    [DecidableRel G.Adj] (k : ℕ) (I : Finset V) :\n    Decidable (SahbiBipartiteEquality.IsKIndependent G k I) :=\n  inferInstanceAs (Decidable (∀ v ∈ I, (I.filter (G.Adj v)).card < k))\n\n/-- Maximum cardinality of a k-independent vertex set. -/\ndef SahbiBipartiteEquality.beta {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V)\n    [DecidableRel G.Adj] (k : ℕ) : ℕ :=\n  (Finset.univ.powerset.filter (SahbiBipartiteEquality.IsKIndependent G k)).sup Finset.card\n\n/-- Each outside vertex v lies in a star with centre c and k distinct leaves\nin G[S ∪ {v}]. Additional edges between the leaves are allowed. -/\ndef SahbiBipartiteEquality.IsStarForming {V : Type*} [DecidableEq V]\n    (G : SimpleGraph V)\n    (k : ℕ) (S : Finset V) : Prop :=\n  ∀ v, v ∉ S → ∃ (c : V) (L : Finset V), L.card = k ∧ c ∉ L ∧\n    insert c L ⊆ insert v S ∧ (∀ ℓ ∈ L, G.Adj c ℓ) ∧ v ∈ insert c L\n\n/-- No proper subset is k-star-forming. -/\ndef SahbiBipartiteEquality.IsMinimalStarForming {V : Type*} [DecidableEq V]\n    (G : SimpleGraph V)\n    (k : ℕ) (S : Finset V) : Prop :=\n  SahbiBipartiteEquality.IsStarForming G k S ∧\n    ∀ T : Finset V, T ⊂ S → ¬ SahbiBipartiteEquality.IsStarForming G k T\n\n/-- Maximum cardinality of an inclusion-minimal k-star-forming vertex set. -/\nnoncomputable def SahbiBipartiteEquality.SF {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V)\n    (k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.powerset.filter (SahbiBipartiteEquality.IsMinimalStarForming G k)).sup\n    Finset.card\n\n/-- Sahbi, arXiv:2610.03785v2, Conjecture 4.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (k : ℕ),\n    1 ≤ k → G.Colorable 2 → SahbiBipartiteEquality.beta G k = SahbiBipartiteEquality.SF G k\n",
+    "state": "preparing",
+    "target_digest": "f88798f426985b4b91996c1187914f890c151b0debad9fa97ecd5ee4a9e211d6"
+  },
+  "target_id": "proposition"
+}
