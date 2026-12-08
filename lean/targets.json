@@ -24,6 +24,30 @@
           "value": "该猜想考察二部性是否能把经典的独立数与上支配数等式推广至更高的度阈值。k = 2 的严格差距表明，超出普通独立性的第一个阈值就会使两个最大值分离。"
         }
       },
+      "review": {
+        "boundary_cases": "At k = 1 the two invariants reduce to independence and upper domination. At order zero both are zero. When the maximum degree is less than k both are the order of the graph.",
+        "correspondence": {
+          "conclusion": "The two cardinality maxima are equal at the same graph and threshold.",
+          "correspondence": "Relabeling any finite vertex set onto Fin n preserves edges, induced degrees, star witnesses, inclusion and cardinalities. Both translations and the frozen Lean proposition have the same scope.",
+          "definitions": "Section 1 fixes finite simple graphs and defines β_k by induced degree < k. Definition 2.1 and Lemma 2.2 specify a star containing the outside vertex and the maximum cardinality over inclusion-minimal forming sets.",
+          "hypotheses": "The target ranges over all simple graphs on Fin n with Colorable 2 and all k : ℕ with 1 ≤ k. Every such graph admits classical decidable adjacency.",
+          "reviewer": "site-review-y4Arw2Hse5JRLAzbdZEVO6kgc2ADe5Es7x5U86cXlKA",
+          "scope": "Problem 9.2 restates Conjecture 4.1 and asks about a cardinality-preserving transformation. Conjecture 4.2 is the separately posed k = 2 specialization. Its counterexample refutes the all-k target.",
+          "source_statement": "Sahbi, arXiv:2610.03785v2, §4, Conjecture 4.1, printed and PDF page 4, asserts β_k(G) = SF_k(G) for every bipartite graph G and integer k ≥ 1."
+        },
+        "dependencies": "The target uses Mathlib SimpleGraph vertex coloring, finite powersets and Finset.sup. The pinned TrureTuring module supplies the separately checked disproof.",
+        "domains": "All finite graph orders and all graphs with a proper two-coloring, including empty graphs and isolated vertices. Positive integers correspond to the naturals satisfying 1 ≤ k.",
+        "evidence": {
+          "audit_sha256": "ddecf70a367a79720739a106caa75685fb45e832c272a24412f51a87f6ebb879",
+          "owner_pull_request": 1,
+          "proposal_sha256": "902c29aada66a04352ee8854a28103dd969e6cd918b0ff77020460738d3aed0f"
+        },
+        "nonvacuity": "The empty set is k-independent. The whole vertex set is star-forming and has an inclusion-minimal forming subset. Thus both finite maxima are attained. The admissible ten-vertex graph exhibits β_2 ≤ 5 < 6 ≤ SF_2.",
+        "preparer": "site-publication-cffe4ad1d771949962f6faf1f6261f83fda7d38f",
+        "reviewer": "site-review-y4Arw2Hse5JRLAzbdZEVO6kgc2ADe5Es7x5U86cXlKA",
+        "source_sha256": "39f6e991b4cb2a0f704e99be7c6fb621c2bc67e72940d74dd93e31b3ea36e6ed",
+        "target_digest": "f88798f426985b4b91996c1187914f890c151b0debad9fa97ecd5ee4a9e211d6"
+      },
       "source": {
         "authors": [
           "Rafik Sahbi"
@@ -34,7 +58,7 @@
         "revision": "cffe4ad1d771949962f6faf1f6261f83fda7d38f",
         "sha256": "39f6e991b4cb2a0f704e99be7c6fb621c2bc67e72940d74dd93e31b3ea36e6ed"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f88798f426985b4b91996c1187914f890c151b0debad9fa97ecd5ee4a9e211d6"
     }
   }
